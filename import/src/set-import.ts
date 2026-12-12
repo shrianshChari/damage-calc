@@ -493,9 +493,9 @@ async function importGen(
           // It is particularly useful for "[Gen 8 BDSP] OU"
           // Without this step, it would just become "OU" instead of "BDSP OU"
           formatParts[0] = formatParts[0].replace(`[Gen ${gen.num}`, '');
-          if (formatParts[0].length > 0) {
-            tierName = formatParts[0] + ' ' + formatParts[1];
-            tierName = tierName.trim();
+          if (formatParts[0].length) {
+            tierName = (formatParts[0] + ' ' + formatParts[1]).trim();
+
           }
         }
         let setName = `${tierName} ${name}`;
